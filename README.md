@@ -1,8 +1,8 @@
-# GM Tecnologia
+# Gartin Tecnologia
 
-Site da GM Tecnologia, consultoria de infraestrutura de TI de Gustavo Martins (Osasco, SP): GLPI, monitoramento com Zabbix e Grafana, redes e firewalls FortiGate, Microsoft 365, Active Directory, backup e automação.
+Site da Gartin Tecnologia, consultoria de infraestrutura de TI de Gustavo Martins (Osasco, SP): GLPI, monitoramento com Zabbix e Grafana, redes e firewalls FortiGate, Microsoft 365, Active Directory, backup e automação.
 
-Publicado em <https://gustavoms0.github.io/GmTecnologia/>.
+Publicado pelo GitHub Pages em <https://gustavoms0.github.io/GmTecnologia/> (domínio oficial planejado: `gartin.com.br`).
 
 ## Identidade visual
 

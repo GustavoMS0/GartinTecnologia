@@ -1,5 +1,5 @@
 /**
- * GM Tecnologia - Main Script
+ * Gartin Tecnologia - Main Script
  * Handles Navigation, Mobile Drawer, ScrollSpy, Fluid Accordion Animations, and Copy Toast
  */
 
