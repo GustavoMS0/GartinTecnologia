@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-modo="slides">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gartin Shelter | Apresentação técnica e executiva · Gartin Tecnologia</title>
+    <meta name="description" content="O que faz, como faz e por que faz: conheça o Gartin Shelter, plataforma de backup corporativo para Microsoft 365 e servidores Windows instalada na infraestrutura da sua empresa.">
+    <meta name="author" content="Gartin Tecnologia">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0F1C2B">
+    <link rel="canonical" href="https://gustavoms0.github.io/GartinTecnologia/gartin-shelter/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gartin Shelter | Backup corporativo na sua infraestrutura">
+    <meta property="og:description" content="Proteção para Exchange, OneDrive, SharePoint, Teams, Entra ID e servidores Windows com criptografia AES-256-GCM e suporte nativo a fita LTO.">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://gustavoms0.github.io/GartinTecnologia/gartin-shelter/">
+    <meta property="og:site_name" content="Gartin Tecnologia">
+    <meta property="og:image" content="https://gustavoms0.github.io/GartinTecnologia/assets/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="apresentacao.css">
+    <script src="../assets/js/lucide.min.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#apresentacao">Pular para os slides</a>
+
+    <header class="deck-topbar" aria-label="Controles da apresentação">
+        <div class="topbar-left">
+            <a href="../" class="deck-brand" title="Voltar ao site da Gartin Tecnologia">
+                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <g stroke="#4A6B8C" stroke-width="4" stroke-linecap="round"><path d="M32 32 L14 16"/><path d="M32 32 L50 18"/><path d="M32 32 L30 52"/></g>
+                    <g fill="#16283C" stroke="#8FA6BD" stroke-width="3"><circle cx="14" cy="16" r="6"/><circle cx="50" cy="18" r="5.5"/><circle cx="30" cy="52" r="5.5"/></g>
+                    <circle cx="32" cy="32" r="9" fill="#F2A93B"/>
+                </svg>
+                <span>Gartin Shelter <small>por Gartin Tecnologia</small></span>
+            </a>
+        </div>
+
+        <nav class="deck-dots" aria-label="Ir para o slide">
+            <button type="button" data-goto="0" class="active" title="1. Abertura">1</button>
+            <button type="button" data-goto="1" title="2. Por que fazer backup fora da nuvem">2</button>
+            <button type="button" data-goto="2" title="3. Por que na sua infraestrutura">3</button>
+            <button type="button" data-goto="3" title="4. O que protege">4</button>
+            <button type="button" data-goto="4" title="5. Como funciona a arquitetura">5</button>
+            <button type="button" data-goto="5" title="6. Defesa contra ransomware">6</button>
+            <button type="button" data-goto="6" title="7. Regra 3-2-1, fita LTO e recuperação">7</button>
+            <button type="button" data-goto="7" title="8. Operação no dia a dia">8</button>
+            <button type="button" data-goto="8" title="9. Comparativo e implantação">9</button>
+        </nav>
+
+        <div class="topbar-actions">
+            <div class="mode-switch" role="group" aria-label="Modo de visualização">
+                <button type="button" id="btn-modo-slides" aria-pressed="true">Slides</button>
+                <button type="button" id="btn-modo-leitura" aria-pressed="false">Página inteira</button>
+            </div>
+            <button type="button" id="btn-fullscreen" class="tool-btn" title="Tela cheia (tecla F)">
+                <i data-lucide="maximize-2" aria-hidden="true"></i> <span>Tela cheia</span>
+            </button>
+            <button type="button" id="btn-print" class="tool-btn accent" title="Imprimir ou salvar em PDF">
+                <i data-lucide="printer" aria-hidden="true"></i> <span>Salvar PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="apresentacao" class="deck-stage" tabindex="-1">
+
+        <!-- SLIDE 1: CAPA -->
+        <section class="slide theme-ink is-active" id="slide-1" data-titulo="Abertura">
+            <div class="slide-inner cover-grid">
+                <div class="cover-copy">
+                    <p class="slide-index">01 / 09 · Apresentação técnica e executiva</p>
+                    <h1>Gartin Shelter</h1>
+                    <p class="cover-subtitle">Backup corporativo do Microsoft 365 e de servidores de arquivos Windows instalado dentro da infraestrutura da sua empresa.</p>
+                    <p class="cover-note">Seus e-mails, documentos e configurações continuam sob guarda da sua equipe, cifrados no seu próprio armazenamento e prontos para restaurar sem depender da nuvem de terceiros.</p>
+                    <div class="cover-badges">
+                        <span>Microsoft 365 + Entra ID</span>
+                        <span>Windows Server (VSS + NTFS)</span>
+                        <span>AES-256-GCM</span>
+                        <span>SMB · S3 · Azure · Fita LTO</span>
+                    </div>
+                </div>
+
+                <figure class="cover-diagram" aria-label="Fontes protegidas pelo núcleo do Gartin Shelter">
+                    <svg viewBox="0 0 500 420" role="img" aria-hidden="true">
+                        <g stroke="#2E4A66" stroke-width="2.5">
+                            <line x1="250" y1="210" x2="95" y2="85"/>
+                            <line x1="250" y1="210" x2="405" y2="85"/>
+                            <line x1="250" y1="210" x2="75" y2="215"/>
+                            <line x1="250" y1="210" x2="425" y2="215"/>
+                            <line x1="250" y1="210" x2="110" y2="340"/>
+                            <line x1="250" y1="210" x2="395" y2="340"/>
+                        </g>
+                        <circle cx="250" cy="210" r="68" fill="#16283C" stroke="#F2A93B" stroke-width="3"/>
+                        <circle cx="250" cy="210" r="52" fill="#0F1C2B" stroke="#2E4A66" stroke-width="1.5"/>
+                        <text x="250" y="205" text-anchor="middle" fill="#F2A93B" font-family="Archivo, sans-serif" font-weight="800" font-size="16">GARTIN</text>
+                        <text x="250" y="225" text-anchor="middle" fill="#EEF2F5" font-family="Archivo, sans-serif" font-weight="700" font-size="14">SHELTER</text>
+
+                        <g font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#EEF2F5">
+                            <rect x="25" y="55" width="140" height="48" rx="8" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                            <text x="95" y="84" text-anchor="middle">Exchange Online</text>
+
+                            <rect x="335" y="55" width="140" height="48" rx="8" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                            <text x="405" y="84" text-anchor="middle">OneDrive</text>
+
+                            <rect x="12" y="191" width="146" height="48" rx="8" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                            <text x="85" y="220" text-anchor="middle">SharePoint e Teams</text>
+
+                            <rect x="342" y="191" width="146" height="48" rx="8" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                            <text x="415" y="220" text-anchor="middle">Entra ID</text>
+
+                            <rect x="30" y="316" width="160" height="48" rx="8" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                            <text x="110" y="345" text-anchor="middle">Servidores Windows</text>
+
+                            <rect x="315" y="316" width="160" height="48" rx="8" fill="#16283C" stroke="#F2A93B" stroke-width="2"/>
+                            <text x="395" y="345" text-anchor="middle" fill="#F2A93B">Cofre e Fita LTO</text>
+                        </g>
+                    </svg>
+                </figure>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: POR QUE FAZ (RESPONSABILIDADE COMPARTILHADA) -->
+        <section class="slide theme-paper" id="slide-2" data-titulo="Por que fazer backup fora do Microsoft 365">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">02 / 09 · Por que faz</p>
+                    <h2>A Microsoft garante o serviço no ar, mas o conteúdo é responsabilidade do cliente</h2>
+                    <p>No contrato de responsabilidade compartilhada do Microsoft 365, replicação entre datacenters evita queda de hardware, mas replica na mesma hora qualquer exclusão ou ataque lógico.</p>
+                </header>
+
+                <div class="split-ledger">
+                    <div class="ledger-col ok-col">
+                        <h3>O que a nuvem da Microsoft cobre</h3>
+                        <ul>
+                            <li>
+                                <strong>Disponibilidade física dos servidores</strong>
+                                <span>Queda de energia, falha de disco ou indisponibilidade de um datacenter regional.</span>
+                            </li>
+                            <li>
+                                <strong>Lixeira de curto prazo</strong>
+                                <span>Recuperação simples apenas dentro da janela padrão (30 a 93 dias), desde que a lixeira não tenha sido limpa.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="ledger-col risk-col">
+                        <h3>Onde as empresas perdem dados na prática</h3>
+                        <ul>
+                            <li>
+                                <strong>Exclusão definitiva ou limpeza intencional</strong>
+                                <span>Usuário ou administrador esvazia a lixeira de itens recuperáveis, ou percebe o sumiço meses depois do prazo.</span>
+                            </li>
+                            <li>
+                                <strong>Desligamento de colaboradores e licenças removidas</strong>
+                                <span>Encerrar a conta sem manter licença paga apaga a caixa postal e o OneDrive passado o período de retenção.</span>
+                            </li>
+                            <li>
+                                <strong>Ransomware sincronizado e sequestro de conta admin</strong>
+                                <span>Um computador infectado cifra pastas sincronizadas do OneDrive/SharePoint, ou um invasor com acesso ao tenant apaga sites e políticas.</span>
+                            </li>
+                            <li>
+                                <strong>Auditoria jurídica ou trabalhista anos depois</strong>
+                                <span>Pedido de e-mails e contratos antigos em formato PST/ZIP sem precisar reativar licenças nem alterar caixas em produção.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: POR QUE NA SUA INFRAESTRUTURA -->
+        <section class="slide theme-deep" id="slide-3" data-titulo="Por que rodar na sua infraestrutura">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">03 / 09 · Por que faz</p>
+                    <h2>Proteção fora do Microsoft 365 sem entregar o acervo da empresa para outra nuvem</h2>
+                    <p>Soluções tradicionais de backup SaaS tiram os dados da Microsoft e levam tudo para os servidores do próprio fornecedor de backup, cobrando em moeda estrangeira por assento.</p>
+                </header>
+
+                <div class="sovereignty-grid">
+                    <div class="sov-statement">
+                        <h3>O princípio do Gartin Shelter é simples: o backup roda na sua casa e a chave fica só com você.</h3>
+                        <p>Você instala o servidor do Gartin Shelter numa máquina virtual Linux da própria empresa (ou VPS dedicada sob seu controle) e aponta para o seu storage: compartilhamento Windows (SMB), bucket S3 compatível, Azure Blob ou fita LTO.</p>
+                        <p>A Gartin Tecnologia entrega, mantém e evolui o software, sem acesso aos seus e-mails, aos seus documentos ou à sua chave de recuperação.</p>
+                    </div>
+
+                    <dl class="sov-points">
+                        <div>
+                            <dt>Zero custódia de terceiros (LGPD)</dt>
+                            <dd>Contratos, notas fiscais, prontuários e correspondências da diretoria não saem do perímetro de armazenamento definido pela empresa.</dd>
+                        </div>
+                        <div>
+                            <dt>Independência real em caso de crise</dt>
+                            <dd>Mesmo sem internet com o Microsoft 365 ou com o tenant bloqueado, o portal local continua abrindo e exportando e-mails (PST/.eml) e arquivos do backup.</dd>
+                        </div>
+                        <div>
+                            <dt>Custo previsível em reais</dt>
+                            <dd>Você aproveita o armazenamento local ou em fita que já possui, sem pagar taxa extra por terabytes retidos ao longo dos anos.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: O QUE FAZ -->
+        <section class="slide theme-paper" id="slide-4" data-titulo="O que faz: cargas protegidas">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">04 / 09 · O que faz</p>
+                    <h2>Nuvem Microsoft e servidores locais protegidos na mesma ferramenta</h2>
+                    <p>Políticas flexíveis por horário, grupo do Entra ID, retenção de itens apagados e retenção de contas encerradas.</p>
+                </header>
+
+                <div class="workloads-matrix">
+                    <article class="workload-item">
+                        <div class="wl-head">
+                            <i data-lucide="mail" aria-hidden="true"></i>
+                            <h3>Exchange Online</h3>
+                        </div>
+                        <p>Backup incremental de caixas de usuário e compartilhadas, incluindo mensagens, anexos, calendário e contatos.</p>
+                        <ul>
+                            <li>Busca rápida por remetente, assunto, pasta, período ou itens apagados</li>
+                            <li>Visualização segura do e-mail direto no navegador (bloqueio de rastreadores externos)</li>
+                            <li>Restauração para a mesma caixa ou outra, inclusive como estava numa data</li>
+                            <li>Exportação nativa em <strong>PST Unicode 64-bit</strong> (dividido por tamanho) ou <strong>ZIP de .eml</strong></li>
+                        </ul>
+                    </article>
+
+                    <article class="workload-item">
+                        <div class="wl-head">
+                            <i data-lucide="cloud" aria-hidden="true"></i>
+                            <h3>OneDrive, SharePoint e Teams</h3>
+                        </div>
+                        <p>Proteção dos drives pessoais e de todas as bibliotecas de documentos dos sites do SharePoint e canais do Teams.</p>
+                        <ul>
+                            <li>Leitura incremental via delta com deduplicação global em blocos de <code>8 MiB</code></li>
+                            <li>Histórico de versões anteriores preservado mesmo após edição ou exclusão</li>
+                            <li>Download imediato de qualquer versão ou exportação de pastas inteiras em <strong>ZIP</strong></li>
+                            <li>Restauração no próprio site/usuário ou no OneDrive de outra pessoa, sem sobrescrever nada</li>
+                        </ul>
+                    </article>
+
+                    <article class="workload-item">
+                        <div class="wl-head">
+                            <i data-lucide="users" aria-hidden="true"></i>
+                            <h3>Entra ID (Diretório e Identidades)</h3>
+                        </div>
+                        <p>Cópia diária da configuração do tenant para auditoria de mudanças e resposta a incidentes.</p>
+                        <ul>
+                            <li>Usuários, grupos com lista de membros, locais nomeados e funções administrativas</li>
+                            <li>Políticas de acesso condicional e registros de aplicativos empresariais</li>
+                            <li>Comparação visual entre datas mostrando exatamente quem entrou, saiu ou foi alterado</li>
+                            <li>Download do registro completo em JSON para documentação e recriação</li>
+                        </ul>
+                    </article>
+
+                    <article class="workload-item">
+                        <div class="wl-head">
+                            <i data-lucide="hard-drive" aria-hidden="true"></i>
+                            <h3>Servidores de Arquivos Windows</h3>
+                        </div>
+                        <p>Agente leve para Windows Server integrado ao mesmo repositório cifrado e às mesmas políticas.</p>
+                        <ul>
+                            <li>Cópia de sombra automática (<strong>VSS</strong>) para ler planilhas e arquivos abertos sem travar o uso</li>
+                            <li>Captura e histórico das <strong>permissões NTFS</strong> (SDDL completo, dono, grupos e atributos)</li>
+                            <li>Detecção de alterações só de permissão sem precisar reenviar o conteúdo do arquivo</li>
+                            <li>Restauração em qualquer servidor com agente (aplicando as ACLs da data escolhida) ou em <strong>ZIP</strong></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: COMO FAZ - ARQUITETURA -->
+        <section class="slide theme-ink" id="slide-5" data-titulo="Como faz: arquitetura">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">05 / 09 · Como faz</p>
+                    <h2>Arquitetura isolada: coleta autenticada, catálogo local e pacotes cifrados</h2>
+                    <p>Todos os dados são comprimidos, deduplicados e cifrados em <code>AES-256-GCM</code> antes de tocarem o disco ou a rede de armazenamento.</p>
+                </header>
+
+                <figure class="arch-figure" aria-label="Diagrama de arquitetura do Gartin Shelter">
+                    <svg viewBox="0 0 980 340" role="img" aria-hidden="true">
+                        <!-- Coluna 1: Origens -->
+                        <rect x="16" y="24" width="265" height="132" rx="10" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                        <text x="32" y="54" fill="#F2A93B" font-family="Archivo, sans-serif" font-weight="700" font-size="16">Microsoft 365 (Nuvem)</text>
+                        <text x="32" y="80" fill="#EEF2F5" font-family="IBM Plex Sans, sans-serif" font-size="12">Exchange · OneDrive · SharePoint · Entra</text>
+                        <text x="32" y="104" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">3 apps dedicados no Entra ID</text>
+                        <text x="32" y="124" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Autenticação por certificado X.509</text>
+
+                        <rect x="16" y="184" width="265" height="132" rx="10" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                        <text x="32" y="214" fill="#F2A93B" font-family="Archivo, sans-serif" font-weight="700" font-size="16">Servidores Windows (Local)</text>
+                        <text x="32" y="240" fill="#EEF2F5" font-family="IBM Plex Sans, sans-serif" font-size="12">Gartin Shelter Agent (serviço Windows)</text>
+                        <text x="32" y="264" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Foto VSS + leitura de ACLs NTFS</text>
+                        <text x="32" y="284" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Só HTTPS de saída (sem senha do storage)</text>
+
+                        <!-- Setas Origens -> Servidor -->
+                        <g stroke="#F2A93B" stroke-width="2.5" fill="none">
+                            <path d="M281 90 L352 135"/>
+                            <path d="M281 250 L352 205"/>
+                        </g>
+                        <polygon points="356,138 345,137 350,128" fill="#F2A93B"/>
+                        <polygon points="356,202 350,212 345,203" fill="#F2A93B"/>
+
+                        <!-- Coluna 2: Núcleo Gartin Shelter -->
+                        <rect x="360" y="34" width="275" height="272" rx="12" fill="#16283C" stroke="#F2A93B" stroke-width="2.5"/>
+                        <text x="497" y="66" text-anchor="middle" fill="#F2A93B" font-family="Archivo, sans-serif" font-weight="800" font-size="18">Servidor Gartin Shelter</text>
+                        <text x="497" y="86" text-anchor="middle" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Host Linux (Docker Compose)</text>
+
+                        <rect x="382" y="104" width="231" height="52" rx="7" fill="#0F1C2B" stroke="#2E4A66"/>
+                        <text x="497" y="126" text-anchor="middle" fill="#EEF2F5" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13">Portal Web + Login Entra ID + 2FA</text>
+                        <text x="497" y="144" text-anchor="middle" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Gestão, restauração, consulta e API</text>
+
+                        <rect x="382" y="168" width="231" height="52" rx="7" fill="#0F1C2B" stroke="#2E4A66"/>
+                        <text x="497" y="190" text-anchor="middle" fill="#EEF2F5" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13">Worker de Backup e Manutenção</text>
+                        <text x="497" y="208" text-anchor="middle" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Deduplicação + cifra AES-256-GCM</text>
+
+                        <rect x="382" y="232" width="231" height="52" rx="7" fill="#0F1C2B" stroke="#2E4A66"/>
+                        <text x="497" y="254" text-anchor="middle" fill="#EEF2F5" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13">Catálogo PostgreSQL 18</text>
+                        <text x="497" y="272" text-anchor="middle" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Índice pesquisável e auditoria imutável</text>
+
+                        <!-- Setas Servidor -> Destinos -->
+                        <g stroke="#F2A93B" stroke-width="2.5" fill="none">
+                            <path d="M635 120 L702 76"/>
+                            <path d="M635 170 L702 170"/>
+                            <path d="M635 220 L702 264"/>
+                        </g>
+                        <polygon points="706,73 695,75 700,84" fill="#F2A93B"/>
+                        <polygon points="706,170 696,165 696,175" fill="#F2A93B"/>
+                        <polygon points="706,267 700,256 695,265" fill="#F2A93B"/>
+
+                        <!-- Coluna 3: Armazenamento 3-2-1 -->
+                        <rect x="710" y="24" width="254" height="88" rx="10" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                        <text x="730" y="52" fill="#EEF2F5" font-family="Archivo, sans-serif" font-weight="700" font-size="15">1. Destino Principal</text>
+                        <text x="730" y="74" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Compartilhamento SMB, S3 ou Azure</text>
+                        <text x="730" y="94" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Pacotes .pack + cópia diária do banco</text>
+
+                        <rect x="710" y="126" width="254" height="88" rx="10" fill="#16283C" stroke="#4A6B8C" stroke-width="2"/>
+                        <text x="730" y="154" fill="#EEF2F5" font-family="Archivo, sans-serif" font-weight="700" font-size="15">2. Destino Secundário (3-2-1)</text>
+                        <text x="730" y="176" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Espelho em outro storage ou nuvem</text>
+                        <text x="730" y="196" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Retém pacotes por +7 dias após exclusão</text>
+
+                        <rect x="710" y="228" width="254" height="88" rx="10" fill="#16283C" stroke="#F2A93B" stroke-width="2"/>
+                        <text x="730" y="256" fill="#F2A93B" font-family="Archivo, sans-serif" font-weight="700" font-size="15">3. Fita LTO-5+ (Cofre Offline)</text>
+                        <text x="730" y="278" fill="#EEF2F5" font-family="IBM Plex Sans, sans-serif" font-size="12">Gravação sequencial direta em \\.\Tape0</text>
+                        <text x="730" y="298" fill="#B9C6D3" font-family="IBM Plex Sans, sans-serif" font-size="12">Conferência SHA-256 e air-gap físico</text>
+                    </svg>
+                </figure>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: COMO FAZ - DEFESA CONTRA RANSOMWARE -->
+        <section class="slide theme-paper" id="slide-6" data-titulo="Como faz: segurança e anti-ransomware">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">06 / 09 · Como faz</p>
+                    <h2>Desenhado para resistir a ransomware e até ao comprometimento de uma conta admin</h2>
+                    <p>Em ataques modernos, o invasor tenta apagar o backup antes de cifrar os servidores. O Gartin Shelter bloqueia esse caminho em quatro camadas.</p>
+                </header>
+
+                <ol class="defense-steps">
+                    <li>
+                        <h3>Zero credenciais nos servidores Windows</h3>
+                        <p>O agente instalado no servidor de arquivos não recebe senha do compartilhamento SMB/S3 nem a chave do backup. Se o Windows Server for dominado por ransomware, o invasor não consegue listar, cifrar nem apagar o repositório.</p>
+                    </li>
+                    <li>
+                        <h3>Prazo de carência obrigatório (7 dias)</h3>
+                        <p>Apagar o backup de uma caixa ou reduzir o tempo de retenção não remove nada na hora: a ação entra num prazo de espera configurado no servidor, avisa imediatamente todos os canais de alerta e qualquer administrador pode cancelar.</p>
+                    </li>
+                    <li>
+                        <h3>Segundo fator próprio e agentes assinados</h3>
+                        <p>Mesmo após o login Microsoft, administradores e operadores confirmam um código TOTP próprio do Gartin Shelter. As atualizações remotas do agente exigem assinatura criptográfica <code>ECDSA P-256</code> da Gartin e recusam downgrade.</p>
+                    </li>
+                    <li>
+                        <h3>Separação de privilégios e auditoria imutável</h3>
+                        <p>O app que faz backup no Microsoft 365 não tem permissão de escrita nas caixas, e o app que restaura só grava em pastas novas. Toda consulta ou ação exige motivo (LGPD) numa tabela PostgreSQL bloqueada por gatilho contra <code>UPDATE</code> e <code>DELETE</code>.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: COMO FAZ - 3-2-1, LTO E DISASTER RECOVERY -->
+        <section class="slide theme-deep" id="slide-7" data-titulo="Como faz: fita LTO e recuperação de desastres">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">07 / 09 · Como faz</p>
+                    <h2>Regra 3-2-1 completa, fita LTO nativa e reconstrução do zero</h2>
+                    <p>Se a sala de servidores inteira sofrer uma pane grave, basta uma fita LTO (ou o destino secundário) e a chave de recuperação para levantar tudo de novo.</p>
+                </header>
+
+                <div class="dr-layout">
+                    <div class="dr-lto">
+                        <h3>Gravação nativa em fita LTO-5 ou superior</h3>
+                        <ul>
+                            <li>Escreve direto no dispositivo físico (<code>\\.\Tape0</code>) em blocos alinhados de <code>256 KiB</code>, sem depender de drivers LTFS proprietários.</li>
+                            <li>Lê os pacotes localmente no servidor de backup a ~140 MB/s sem trafegar o repositório de novo pela rede.</li>
+                            <li>Protege mídias anteriores: sonda o início do cartucho e recusa sobrescrever fitas com dados sem autorização explícita.</li>
+                            <li>Divide automaticamente em múltiplos volumes quando o repositório passa da capacidade física da fita e confere o <code>SHA-256</code> de cada objeto gravado.</li>
+                        </ul>
+                    </div>
+
+                    <div class="dr-steps" aria-label="Passo a passo da recuperação de desastres">
+                        <h3>Se o servidor do Gartin Shelter for perdido</h3>
+                        <div class="dr-step">
+                            <span class="dr-num">1</span>
+                            <div>
+                                <strong>Catálogo guardado junto com os pacotes</strong>
+                                <p>Toda madrugada (e no início da Fita 1) o banco e os certificados dos apps vão cifrados para dentro de <code>catalogo/</code>.</p>
+                            </div>
+                        </div>
+                        <div class="dr-step">
+                            <span class="dr-num">2</span>
+                            <div>
+                                <strong>Extração ou conexão ao destino</strong>
+                                <p>Suba um Docker limpo apontando para o destino secundário, ou extraia os pacotes da fita LTO validando o <code>SHA-256</code>.</p>
+                            </div>
+                        </div>
+                        <div class="dr-step">
+                            <span class="dr-num">3</span>
+                            <div>
+                                <strong>Assistente de recuperação</strong>
+                                <p>Informe a chave <code>BM365-...</code> na tela inicial: políticas, histórico, aplicativos do Entra ID e pontos de restauração voltam inteiros.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: OPERAÇÃO NO DIA A DIA -->
+        <section class="slide theme-paper-alt" id="slide-8" data-titulo="Operação no dia a dia">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">08 / 09 · Operação</p>
+                    <h2>Simples para a TI operar, seguro para delegar consultas</h2>
+                    <p>Interface em português pensada para encontrar um arquivo ou e-mail em segundos, sem risco de estragar dados em produção.</p>
+                </header>
+
+                <div class="ops-grid">
+                    <div class="portal-preview" aria-hidden="true">
+                        <div class="pv-sidebar">
+                            <div class="pv-logo"><span class="pv-dot"></span> Gartin Shelter</div>
+                            <div class="pv-group">Visão geral</div>
+                            <div class="pv-item">Painel</div>
+                            <div class="pv-item">Monitor</div>
+                            <div class="pv-group">Backup</div>
+                            <div class="pv-item">Políticas</div>
+                            <div class="pv-item">Backups</div>
+                            <div class="pv-item active">Restaurar</div>
+                            <div class="pv-group">Fontes</div>
+                            <div class="pv-item">Caixas · OneDrive · SharePoint · Servidores</div>
+                        </div>
+                        <div class="pv-main">
+                            <div class="pv-title">Central de Restauração</div>
+                            <div class="pv-tabs">
+                                <span class="active">E-mails</span>
+                                <span>OneDrive</span>
+                                <span>SharePoint</span>
+                                <span>Servidores</span>
+                            </div>
+                            <div class="pv-box">
+                                <strong>Restauração não destrutiva:</strong> os itens restaurados entram sempre numa pasta separada (<code>Restaurados 30/11/2026</code>), mantendo intacto tudo o que já existe na caixa, no OneDrive ou no servidor Windows.
+                            </div>
+                            <div class="pv-status-row">
+                                <span class="pv-pill ok">Catálogo íntegro</span>
+                                <span class="pv-pill ok">Fita LTO pronta</span>
+                                <span class="pv-pill warn">2FA ativo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ops-list">
+                        <div>
+                            <h3> Três perfis claros de acesso</h3>
+                            <p><strong>Administrador</strong> configura destinos, políticas, fita e acessos; <strong>Operador</strong> executa backups, restaurações e exportações; <strong>Leitor</strong> acessa apenas uma tela limpa de consulta.</p>
+                        </div>
+                        <div>
+                            <h3>Acesso temporário para Jurídico e Auditoria</h3>
+                            <p>Precisa liberar a consulta de uma caixa para o jurídico até sexta-feira? O Administrador concede acesso apenas àquela caixa (ou subpasta), com motivo e data de expiração automática, permitindo ler e baixar anexos sem exportar a caixa inteira.</p>
+                        </div>
+                        <div>
+                            <h3>Monitoramento ativo no Teams e por e-mail</h3>
+                            <p>Avisa quando um job falha, uma caixa fica sem backup, o espaço livre cai, o agente Windows fica offline ou um certificado do Entra ID se aproxima do vencimento, além do relatório diário das últimas 24 horas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: COMPARATIVO E PRÓXIMOS PASSOS -->
+        <section class="slide theme-ink" id="slide-9" data-titulo="Comparativo e próximos passos">
+            <div class="slide-inner">
+                <header class="slide-head">
+                    <p class="slide-index">09 / 09 · Resumo executivo</p>
+                    <h2>Como o Gartin Shelter se posiciona na prática</h2>
+                </header>
+
+                <div class="table-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Critério</th>
+                                <th>Só retenção nativa M365</th>
+                                <th>Backup SaaS em nuvem externa</th>
+                                <th class="col-highlight">Gartin Shelter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cópia isolada fora do tenant Microsoft</td>
+                                <td>Não</td>
+                                <td>Sim (na nuvem do fornecedor)</td>
+                                <td class="col-highlight"><strong>Sim (na infraestrutura da empresa)</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Quem guarda os dados e a chave de cifra</td>
+                                <td>Microsoft</td>
+                                <td>Fornecedor estrangeiro</td>
+                                <td class="col-highlight"><strong>Exclusivamente a sua empresa</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Servidores de arquivos Windows (VSS + NTFS)</td>
+                                <td>Não</td>
+                                <td>Cobrado à parte ou ausente</td>
+                                <td class="col-highlight"><strong>Incluído no mesmo painel</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Suporte nativo a cofre offline em Fita LTO</td>
+                                <td>Não</td>
+                                <td>Não</td>
+                                <td class="col-highlight"><strong>Sim (LTO-5+ com validação SHA-256)</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Exportação direta em PST e ZIP sem internet</td>
+                                <td>Depende do portal Microsoft</td>
+                                <td>Depende de download da nuvem</td>
+                                <td class="col-highlight"><strong>Sim, direto na rede local</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Moeda e previsibilidade de custo</td>
+                                <td>Incluso / licenças extras por ex-usuário</td>
+                                <td>Atrelado ao dólar e volume</td>
+                                <td class="col-highlight"><strong>Em reais, sem taxa por armazenamento</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer class="closing-cta">
+                    <div>
+                        <h3>Agende uma demonstração no seu cenário</h3>
+                        <p>Avaliamos a quantidade de caixas, sites do SharePoint, servidores Windows e o armazenamento disponível para desenhar a implantação.</p>
+                    </div>
+                    <div class="closing-buttons">
+                        <a class="btn btn-accent" href="https://api.whatsapp.com/send?phone=5511969040579&amp;text=Ol%C3%A1%20Gartin%20Tecnologia,%20vi%20a%20apresenta%C3%A7%C3%A3o%20do%20Gartin%20Shelter%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="message-circle" aria-hidden="true"></i> (11) 96904-0579
+                        </a>
+                        <a class="btn btn-ghost" href="mailto:gustavo.suportetec@gmail.com">gustavo.suportetec@gmail.com</a>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="deck-bottombar" aria-label="Navegação entre slides">
+        <button type="button" id="btn-prev" class="nav-btn" disabled>
+            <i data-lucide="chevron-left" aria-hidden="true"></i> Anterior
+        </button>
+
+        <div class="deck-progress-info">
+            <span id="slide-counter">Slide 1 de 9</span>
+            <span class="sep">·</span>
+            <span id="slide-title-label">Abertura</span>
+            <div class="progress-track" aria-hidden="true"><span id="progress-bar" style="width: 11.11%"></span></div>
+        </div>
+
+        <button type="button" id="btn-next" class="nav-btn primary">
+            Próximo <i data-lucide="chevron-right" aria-hidden="true"></i>
+        </button>
+    </footer>
+
+    <script src="apresentacao.js" defer></script>
+</body>
+</html>

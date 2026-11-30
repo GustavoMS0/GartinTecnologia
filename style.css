@@ -207,30 +207,60 @@ section { padding: 80px 0; }
 .highlights span { color: var(--muted-dark); }
 @media (min-width: 1024px) { .about-grid { grid-template-columns: 1.3fr 1fr; gap: 80px; } }
 
-/* --------------------------------------------------------------- GLPI */
-.glpi-block { display: grid; gap: 32px; align-items: center; }
-.glpi-block > div { display: grid; gap: 16px; }
-.glpi-block h2 { color: var(--text-light); }
-.glpi-block p { color: var(--muted-light); max-width: 62ch; font-size: 18px; }
-.glpi-block a:not(.btn) { color: var(--text-light); text-decoration-color: var(--amber); text-underline-offset: 4px; text-decoration-thickness: 2px; }
-
-.premium {
-  background: var(--amber); color: var(--ink); border-radius: 14px;
-  padding: 28px; display: grid; gap: 14px;
+/* --------------------------------------------------------------- Gartin Shelter & GLPI */
+.shelter-block { display: grid; gap: 40px; align-items: start; }
+.shelter-copy { display: grid; gap: 18px; }
+.product-tag {
+  display: inline-block; justify-self: start;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(242, 169, 59, 0.14); border: 1px solid rgba(242, 169, 59, 0.45);
+  color: var(--amber); font-size: 14px; font-weight: 600;
 }
-.premium h3 { font-size: 26px; font-weight: 800; color: var(--ink); }
-.premium p { color: #2A2010; }
-.premium .btn { justify-self: start; }
+.shelter-copy h2 { color: var(--text-light); }
+.shelter-copy > p { color: var(--muted-light); max-width: 62ch; font-size: 18px; }
+.shelter-points { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 12px; }
+.shelter-points li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; color: var(--text-light); font-size: 16px; }
+.shelter-points [data-lucide], .shelter-points .lucide { color: var(--amber); margin-top: 3px; width: 18px; height: 18px; }
 
-.cta-strip {
-  margin-top: 56px; padding: 32px 0 0; border-top: 1px solid var(--line-dark);
+.shelter-summary {
+  background: var(--ink); border: 1px solid var(--line-dark); border-top: 4px solid var(--amber);
+  border-radius: 12px; padding: 28px; display: grid; gap: 20px;
+}
+.shelter-summary h3 { font-size: 22px; color: var(--text-light); }
+.shelter-facts { margin: 0; display: grid; gap: 16px; }
+.shelter-facts > div { padding-top: 14px; border-top: 1px solid var(--line-dark); display: grid; gap: 4px; }
+.shelter-facts > div:first-child { padding-top: 0; border-top: 0; }
+.shelter-facts dt { font-family: var(--font-title); font-weight: 700; font-size: 17px; color: var(--amber); }
+.shelter-facts dd { margin: 0; color: var(--muted-light); font-size: 15px; line-height: 1.55; }
+
+@media (min-width: 1024px) {
+  .shelter-block { grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+}
+
+.oss-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 28px;
+  border-top: 2px solid var(--text-dark); padding-top: 28px;
+}
+.oss-grid li { display: grid; gap: 10px; align-content: start; padding-bottom: 24px; border-bottom: 1px solid var(--line-light); }
+.oss-grid h3 { font-size: 22px; }
+.oss-grid h3 a { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.oss-grid h3 a:hover { color: var(--amber-text); }
+.oss-grid p { color: var(--muted-dark); font-size: 16px; }
+
+@media (min-width: 900px) {
+  .oss-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .oss-grid li { padding-bottom: 0; border-bottom: 0; }
+}
+
+.cta-strip-light {
+  margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line-light);
   display: grid; gap: 20px; align-items: center;
 }
-.cta-strip h3 { font-size: 24px; color: var(--text-light); margin-bottom: 8px; }
-.cta-strip p { color: var(--muted-light); max-width: 62ch; }
+.cta-strip-light h3 { font-size: 23px; margin-bottom: 6px; }
+.cta-strip-light p { color: var(--muted-dark); max-width: 62ch; }
 @media (min-width: 1024px) {
-  .glpi-block { grid-template-columns: 1.3fr 1fr; gap: 64px; }
-  .cta-strip { grid-template-columns: 1fr auto; gap: 48px; }
+  .cta-strip-light { grid-template-columns: 1fr auto; gap: 48px; }
 }
 
 /* --------------------------------------------------------------- Como trabalho */
@@ -246,7 +276,7 @@ section { padding: 80px 0; }
 @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 
 .faq { display: grid; gap: 12px; max-width: 820px; }
-.faq details { background: var(--paper); border: 1px solid var(--line-light); border-radius: var(--radius); overflow: hidden; }
+.faq details { background: #FFFFFF; border: 1px solid var(--line-light); border-radius: var(--radius); overflow: hidden; }
 .faq summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   min-height: 56px; padding: 16px 20px; font-weight: 600; font-size: 17px;

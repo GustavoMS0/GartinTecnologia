@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gustavoms0.github.io/GmTecnologia/sitemap.xml
+Sitemap: https://gustavoms0.github.io/GartinTecnologia/sitemap.xml
